@@ -1,0 +1,8 @@
+# Normalise line endings across Windows / macOS / Linux
+* text=auto
+
+# Binary files
+*.pbix binary
+*.png  binary
+*.jpg  binary
+*.gif  binary
