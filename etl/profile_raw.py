@@ -1,6 +1,7 @@
 """Quick data-quality profile of the raw Olist tables.
 
-Run from the project root:  .venv\\Scripts\\python.exe python\\01_profile_data.py
+Not a pipeline stage: an exploration aid whose output is kept in docs/data_profile.md.
+Run from the project root:  .venv\\Scripts\\python -m etl.profile_raw
 """
 from pathlib import Path
 

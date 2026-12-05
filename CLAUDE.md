@@ -6,11 +6,17 @@ Python cleaning → PostgreSQL star schema → Power BI dashboard → revenue fo
 Plan: `docs/PROJECT_ROADMAP.md`.
 
 ## Folder Structure
-- `data/raw/`: Kaggle CSVs (git-ignored; `python/00_download_data.py`)
+- `data/raw/`: Kaggle CSVs (git-ignored; `etl/extract.py`)
 - `data/processed/`: cleaned tables (git-ignored; `notebooks/01_data_cleaning.ipynb`)
 - `notebooks/`: numbered analysis notebooks
-- `python/`: numbered scripts + `db.py` (PostgreSQL helper, reads `.env`)
-- `sql/`: numbered SQL files (PostgreSQL 18, database `olist`)
+- `etl/`: medallion ETL pipeline, run with `python -m etl.run_pipeline` (`db.py` reads `.env`)
+- `sql/`: `00_schemas.sql`, `silver/`, `gold/`, `checks/` (PostgreSQL 18, database `olist`)
+
+## Medallion layers (PostgreSQL schemas)
+- `bronze`: raw CSVs as-is, all TEXT + `_source_file/_loaded_at/_run_id`
+- `silver`: cleaned + typed, PK/FK (Python transforms, `etl/transform_silver.py`)
+- `gold`: star schema + `vw_*` views built in SQL; Power BI reads only gold
+- `ops.etl_run_log`: one row per pipeline step
 - `powerbi/`, `images/`, `exports/`, `docs/`
 
 ## Conventions
