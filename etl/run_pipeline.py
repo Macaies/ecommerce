@@ -12,14 +12,15 @@ import sys
 import time
 import uuid
 
-from etl import extract, load_bronze
+from etl import extract, load_bronze, load_silver
 from etl.config import SQL_DIR
 from etl.db import get_conn, run_sql_file
 
-# Stage name -> callable(run_id, args). Silver, gold and validate are added in later build steps.
+# Stage name -> callable(run_id, args). Gold and validate are added in later build steps.
 STAGES = {
     "extract": lambda run_id, a: extract.run(run_id, force=a.force_download),
     "bronze": lambda run_id, a: load_bronze.run(run_id),
+    "silver": lambda run_id, a: load_silver.run(run_id),
 }
 
 

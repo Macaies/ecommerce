@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Cleaned tables produced by `notebooks/01_data_cleaning.ipynb` in `data/processed/`.
+Cleaned tables in the PostgreSQL `silver` schema (also written to `data/processed/`), produced by the ETL pipeline (`python -m etl.run_pipeline`) using the cleaning rules in `etl/transform_silver.py`.
 Source: [Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (CC BY-NC-SA 4.0). Currency: Brazilian Real (BRL).
 
 ## Tables
@@ -124,7 +124,7 @@ One row per `customer_id`. **Note:** `customer_id` is created per order; the rea
 |---|---|---:|---|
 | `customer_id` | text | 0.0 | Customer key for this order (one per order; join to customers) |
 | `customer_unique_id` | text | 0.0 | The real customer (person); use for repeat-purchase, cohort and RFM analysis |
-| `customer_zip_code_prefix` | integer | 0.0 | First 5 digits of the customer zip code |
+| `customer_zip_code_prefix` | char(5) | 0.0 | First 5 digits of the customer zip code (text: keeps leading zeros) |
 | `customer_city` | text | 0.0 | Customer city (lowercase, no accents) |
 | `customer_state` | text | 0.0 | Customer state (2-letter code, e.g. SP) |
 
@@ -154,7 +154,7 @@ One row per marketplace seller.
 | Column | Type | Null % | Description |
 |---|---|---:|---|
 | `seller_id` | text | 0.0 | Seller identifier |
-| `seller_zip_code_prefix` | integer | 0.0 | First 5 digits of the seller zip code |
+| `seller_zip_code_prefix` | char(5) | 0.0 | First 5 digits of the seller zip code (text: keeps leading zeros) |
 | `seller_city` | text | 0.0 | Seller city (lowercase, no accents) |
 | `seller_state` | text | 0.0 | Seller state (2-letter code) |
 
@@ -164,7 +164,7 @@ One row per zip-code prefix (median coordinates). Join to customers/sellers on z
 
 | Column | Type | Null % | Description |
 |---|---|---:|---|
-| `zip_code_prefix` | integer | 0.0 | First 5 digits of a zip code |
+| `zip_code_prefix` | char(5) | 0.0 | First 5 digits of a zip code (text: keeps leading zeros) |
 | `lat` | decimal | 0.0 | Median latitude for the zip prefix |
 | `lng` | decimal | 0.0 | Median longitude for the zip prefix |
 | `city` | text | 0.0 | Most common city name for the zip prefix |
